@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Compiled files
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
