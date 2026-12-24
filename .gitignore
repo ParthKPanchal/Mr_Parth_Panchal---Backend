@@ -23,3 +23,6 @@ Thumbs.db
 
 # IDE
 .vscode/
+
+# Personal File
+credential.txt
