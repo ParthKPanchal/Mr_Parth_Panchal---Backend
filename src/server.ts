@@ -1,8 +1,9 @@
 import express from "express";
-import connectDB from "./config/database";
+import connectDB from "./config/database.js";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes.js";
-// import figlet from "figlet";
+import { errorMiddleware } from "./middleware/error.middleware.js";
+import figlet from "figlet";
 dotenv.config();
 const app = express();
 const port = Number(process.env.PORT) || 1997;
@@ -15,20 +16,22 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 
+app.use(errorMiddleware);
+
 const startServer = async () => {
   await connectDB();
 
   app.listen(port, () => {
     console.log(`Your backend app listening on port ${port}`);
 
-    // figlet("Welcome, Mr Parth Panchal", function (err, data) {
-    //   if (err) {
-    //     console.log("Something went wrong....");
-    //     console.dir(err);
-    //     return;
-    //   }
-    //   console.log(data);
-    // });
+    figlet("Welcome, Mr Parth Panchal", function (err, data) {
+      if (err) {
+        console.log("Something went wrong....");
+        console.dir(err);
+        return;
+      }
+      console.log(data);
+    });
 
     console.log(
       `You can open the link to verify: http://localhost:${port}/api/health`,
