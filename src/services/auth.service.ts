@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { ApiError } from "../utils/ApiError.js";
 
 interface RegisterInput {
   firstName: string;
@@ -39,13 +40,13 @@ export const loginUser = async (email: string, password: string) => {
   const user = await User.findOne({ email });
 
   if (!user) {
-    throw new Error("Invalid email or password");
+    throw new ApiError(401, "Invalid email");
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.password);
 
   if (!isPasswordValid) {
-    throw new Error("Invalid email or password");
+    throw new ApiError(401, "Invalid password");
   }
 
   const jwtSecret = process.env.JWT_SECRET;

@@ -1,7 +1,8 @@
 import express from "express";
-import connectDB from "./config/database";
+import connectDB from "./config/database.js";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes.js";
+import { errorMiddleware } from "./middleware/error.middleware.js";
 import figlet from "figlet";
 dotenv.config();
 const app = express();
@@ -14,6 +15,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+
+app.use(errorMiddleware);
 
 const startServer = async () => {
   await connectDB();
