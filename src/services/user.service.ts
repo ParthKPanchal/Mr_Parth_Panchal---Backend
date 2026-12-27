@@ -16,3 +16,8 @@ export const getAllUsers = async (page: number, limit: number) => {
     totalUsers,
   };
 };
+
+export const getUserById = async (userId: string) => {
+  const user = await User.findById(userId).select("-password");
+  return user;
+};
