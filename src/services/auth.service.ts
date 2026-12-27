@@ -17,7 +17,7 @@ export const registerUser = async (userData: RegisterInput) => {
   });
 
   if (existingUser) {
-    throw new Error("Email or phone number already registered");
+    throw new ApiError(409, "Email or phone number already registered");
   }
 
   const hashedPassword = await bcrypt.hash(userData.password, 12);

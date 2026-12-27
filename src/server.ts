@@ -3,6 +3,7 @@ import connectDB from "./config/database.js";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes.js";
 import homeRoutes from "./routes/home.routes.js";
+import userRoutes from "./routes/user.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 import figlet from "figlet";
 
@@ -17,7 +18,7 @@ app.get("/api/health", (req, res) => {
 });
 app.use("/api/home", homeRoutes);
 app.use("/api/auth", authRoutes);
-
+app.use("/api/users", userRoutes);
 app.use(errorMiddleware);
 
 const startServer = async () => {
